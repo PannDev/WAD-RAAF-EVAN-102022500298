@@ -56,13 +56,13 @@ include 'koneksi.php';
                 <h1>Data Pelanggan</h1>
             </div>
             <button class="tombol-tambah btn btn-primary" type="button" data-bs-toggle="modal"
-                data-bs-target="#myModal">
+                data-bs-target="#myModal1">
                 <i class="fa-solid fa-plus"></i>
                 <span>Tambah Pelanggan</span>
             </button>
 
-            <!-- Pop Up Nya -->
-            <div class="modal" id="myModal">
+            <!-- Pop Up Tambah Pelanggan -->
+            <div class="modal" id="myModal1">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -121,10 +121,49 @@ include 'koneksi.php';
                         <td><?php echo $row['alamat']; ?></td>
                         <td><?php echo $row['catatan_khusus']; ?></td>
                         <td class="aksi">
-                            <button class="tombol-ikon tombol-edit" type="button">
+
+                            <!-- Tombol Edit -->
+                            <button class="tombol-ikon tombol-edit" type="button" data-bs-toggle="modal"
+                                data-bs-target="#myModal2">
                                 <i class="fa-solid fa-pencil"></i>
                             </button>
 
+                            <!-- Pop Up Edit -->
+                            <div class="modal" id="myModal2">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">
+                                                Edit Pelanggan
+                                            </h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form action="update.php" method="POST">
+                                                <div class="mb-3">
+                                                    <label class="form-label text-start">Nama</label>
+                                                    <input type="text" name="nama" class="form-control" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Nomor Telepon</label>
+                                                    <input type="text" name="no_telp" class="form-control" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Alamat</label>
+                                                    <input type="text" name="alamat" class="form-control" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Catatan Khusus</label>
+                                                    <input type="text" name="catatan_khusus" class="form-control">
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Tambahkan</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Hapus -->
                             <a href="hapus.php?id=<?php echo $row['id']; ?>"
                                 class="tombol-ikon tombol-hapus d-inline-flex align-items-center justify-content-center text-decoration-none "
                                 onclick="return confirm('lu yakin mau apus data ini?')">
